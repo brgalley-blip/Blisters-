@@ -1226,7 +1226,7 @@ body.trail #toast{background:#2b2116ee;color:#efe6d1}
   <div class="grab"></div>
   <h2>Settings</h2>
   <h3 class="themeHead" style="margin-top:4px">Table style</h3>
-  <div class="seg full themeSeg" style="--k:2" role="group" aria-label="Table style"><button data-v="club">Clubhouse</button><button data-v="trail">Trail shelter</button></div>
+  <div class="seg full themeSeg" style="--k:2" role="group" aria-label="Table style"><button data-v="club">Parlor</button><button data-v="trail">Trail (Blisters)</button></div>
   <div class="toggles">
     <button class="tg" role="switch" data-key="music"><span><b>Background sound</b><small id="bgDesc">Mellow electric piano lounge loop</small></span><i></i></button>
     <div class="seg full" id="trailBg" style="--k:2;margin:2px 0 6px" role="group" aria-label="Trail background sound" hidden><button data-v="birds">Birdsong</button><button data-v="fire">Campfire</button></div>
@@ -2169,9 +2169,9 @@ $('bookTabs').addEventListener('click',e=>{const t=e.target.closest('button');if
 /* the hidden trail: tap the version line seven times */
 let verN=0,verT=0;
 $('verTap').onclick=()=>{const now=Date.now();if(now-verT>1500)verN=0;verT=now;verN++;
-  if(trailOpen){toast('The trail is already open.');return}
   if(verN>=4&&verN<7)toast(`${7-verN} more…`);
-  if(verN>=7){trailOpen=true;theme='trail';applyTheme();store();drawAudio&&drawAudio();if(music){stopBg();startBg()}toast('You found the trail. Welcome to Blisters.');if(sfx&&ac())play('achievement',{gain:.5});buzz([20,60,20,60,40])}};
+  if(verN>=7&&trailOpen){verN=0;trailOpen=false;theme='club';applyTheme();store();drawAudio();if(music){stopBg();startBg()}if(S)render();toast('Back to the parlor. The trail is hidden again.');if(sfx&&ac())play('tray',{gain:.5});return}
+  if(verN>=7){verN=0;trailOpen=true;theme='trail';applyTheme();store();drawAudio&&drawAudio();if(music){stopBg();startBg()}toast('You found the trail. Welcome to Blisters.');if(sfx&&ac())play('achievement',{gain:.5});buzz([20,60,20,60,40])}};
 function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 $('trailBg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTrailBg(b.dataset.v)});
 $('bookBtn').onclick=()=>{drawBook();open('bookSheet');$('bookSheet').querySelector('.sheet').scrollTop=0};
