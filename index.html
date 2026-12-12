@@ -1676,7 +1676,7 @@ function finish(wi,why){
   render();busy=true;setBtns();setTimeout(()=>{busy=false;show()},2300*M());
 }
 
-function bookLists(g){REC.book=REC.book||{};const b=REC.book[g]=REC.book[g]||{};['rolls','margin'].forEach(k=>{if(b[k]&&!Array.isArray(b[k]))b[k]=[b[k]];b[k]=(b[k]||[]).filter(x=>x&&!x.cpu)});return b}
+function bookLists(g){REC.book=REC.book||{};const b=REC.book[g]=REC.book[g]||{};['turns','margin'].forEach(k=>{if(b[k]&&!Array.isArray(b[k]))b[k]=[b[k]];b[k]=(b[k]||[]).filter(x=>x&&!x.cpu)});return b}
 /* badges and personal bests, for people only (never the computer) */
 const BADGES=[['firstwin','First Win','Win a game','1'],['hat','Hat Trick','Win 3 games in a row','3'],['onroll','On a Roll','Win 5 games in a row','5'],['unstop','Unstoppable','Win 10 games in a row','10'],
  ['bigbank','Big Bank','Bank 300 in one turn','300'],['highroller','High Roller','Bank 500 in one turn','500'],['jackpot','Jackpot','Bank 1,000 in one turn','1K'],
@@ -1697,11 +1697,11 @@ function gameStats(wi){const W=wi>=0?S.players[wi]:null,others=S.players.filter(
   S.players.filter(q=>!q.cpu).forEach(q=>{const pb=pbOf(q.name);pb.games++;if(q.score>pb.highScore)pb.highScore=q.score;if(q!==W)pb.streak=0});
   if(W&&!W.cpu){const pb=pbOf(W.name);pb.wins++;pb.streak++;pb.bestStreak=Math.max(pb.bestStreak,pb.streak);
     const ru=others.length?Math.max(...others.map(q=>q.score)):0,m=W.score-ru;if(m>pb.bestMargin)pb.bestMargin=m;
-    const t=W.turns||0,k=String(S.goal);if(t&&(!pb.fewTurns[k]||t<pb.fewTurns[k]))pb.fewTurns[k]=t;
+    const reached=W.score>=S.goal,t=reached?(W.turns||0):0,k=String(S.goal);if(t&&(!pb.fewTurns[k]||t<pb.fewTurns[k]))pb.fewTurns[k]=t;
     award(W,'firstwin');if(pb.streak>=3)award(W,'hat');if(pb.streak>=5)award(W,'onroll');if(pb.streak>=10)award(W,'unstop');
-    if(others.length&&m>=S.goal/2)award(W,'rout');if(others.length&&others.every(q=>q.score===0))award(W,'shutout');
+    if(reached&&others.length&&m>=S.goal/2)award(W,'rout');if(reached&&others.length&&others.every(q=>q.score===0))award(W,'shutout');
     if(t&&t<=Math.round(S.goal/100))award(W,'quick');if(t&&t<=Math.round(S.goal/166))award(W,'lightning');
-    if((W.maxDown||0)>=300)award(W,'comeback');
+    if(reached&&(W.maxDown||0)>=300)award(W,'comeback');
     if(others.some(q=>q.cpu)&&((REC.cpu&&REC.cpu[W.name]&&REC.cpu[W.name].w)||0)+1>=10)award(W,'house')}
   saveRec()}
 let popQ=[],popOn=false;
@@ -1730,8 +1730,8 @@ function bookIt(wi){
   const w=S.players[wi];if(w.cpu)return[];   // computer players are never eligible
   const d=new Date().toISOString().slice(0,10),out=[],b=bookLists(g),G=g.toLocaleString();
   const place=(list,e,better)=>{list.push(e);list.sort(better);list.splice(5);return list.indexOf(e)};
-  const rolls=w.rolls||0;
-  if(rolls>0){const r=place(b.rolls,{n:rolls,who:w.name,cpu:!!w.cpu,d},(x,y)=>x.n-y.n);if(r===0)out.push(`New record: fewest rolls to ${G}, ${rolls}`);else if(r>0)out.push(`#${r+1} all time: fewest rolls to ${G}, ${rolls}`)}
+  const turns=w.turns||0,reached=w.score>=g;   // only a win that actually reaches the goal counts, not one handed over by a Deep Six
+  if(reached&&turns>0){const r=place(b.turns,{n:turns,who:w.name,cpu:!!w.cpu,d},(x,y)=>x.n-y.n);if(r===0)out.push(`New record: fewest turns to ${G}, ${turns}`);else if(r>0)out.push(`#${r+1} all time: fewest turns to ${G}, ${turns}`)}
   const rest=S.players.filter((q,i)=>i!==wi);
   if(rest.length&&!S.players.some(q=>q.out)){
     const ru=rest.reduce((a,q)=>q.score>a.score?q:a),m=w.score-ru.score;
@@ -2270,7 +2270,7 @@ function drawBook(){
     h+=x?`<li><span class="rk">${i+1}</span><span class="nm">${esc(x.who)}<small>${x.vs?`over ${esc(x.vs)}, `:''}${esc(fmtD(x.d))}</small></span><span class="val">${unit(x)}</span></li>`
         :`<li class="empty"><span class="rk">${i+1}</span><span class="nm">&nbsp;</span><span class="val"></span></li>`}
     return `<ol class="bk">${h}</ol>`};
-  $('bookList').innerHTML=`<section class="bkCat"><h3>Fewest rolls</h3>${list(b.rolls,x=>`${x.n}<small>rolls</small>`)}</section>
+  $('bookList').innerHTML=`<section class="bkCat"><h3>Fewest turns</h3>${list(b.turns,x=>`${x.n}<small>turn${x.n===1?'':'s'}</small>`)}</section>
     <section class="bkCat"><h3>Biggest margin</h3>${list(b.margin,x=>`+${x.n.toLocaleString()}`)}</section>`;
 }
 /* trail record book: records scratched into the shelter wall like hiker graffiti */
@@ -2284,7 +2284,7 @@ function grafEntry(i,x,val,key){const r=seedR(key);const rot=(r()*6-3).toFixed(1
 function grafDoodles(key,n){const r=seedR(key);let h='';const used=new Set();for(let k=0;k<n;k++){let d;do d=DOODLES[Math.floor(r()*DOODLES.length)];while(used.has(d));used.add(d);
   h+=`<span class="gd" aria-hidden="true" style="top:${Math.round(10+r()*75)}%;left:${Math.round(r()*62)}%;--r:${(r()*16-8).toFixed(1)}deg">${d}</span>`}return h}
 function grafBook(b){const sec=(title,arr,val,k)=>`<section class="bkCat gw">${grafDoodles(k+bookG,2)}<h3>${title}</h3>${arr.length?arr.slice(0,5).map((x,i)=>grafEntry(i,x,val(x),k+i+x.who+x.d+x.n)).join(''):'<div class="gf" style="--r:-2deg;--x:0px;--s:.9;text-align:center"><b>YOUR NAME HERE?</b></div>'}</section>`;
-  return sec('Fewest rolls',b.rolls,x=>`${x.n} rolls`,'r')+sec('Biggest margin',b.margin,x=>`+${x.n.toLocaleString()}`,'m')}
+  return sec('Fewest turns',b.turns,x=>`${x.n} turns`,'r')+sec('Biggest margin',b.margin,x=>`+${x.n.toLocaleString()}`,'m')}
 function grafCpu(t){return `<section class="bkCat gw">${grafDoodles('cpu',2)}<h3>Vs the computer</h3>${t.length?t.map(([n,x],i)=>{const r=seedR(n);
   return `<div class="gf" style="--r:${(r()*6-3).toFixed(1)}deg;--x:${Math.round(r()*40-20)}px;--s:1;text-align:${['left','center','right'][Math.floor(r()*3)]}"><b>${jag(n.toUpperCase().replace(/[<>&]/g,''),n+'b')}</b><i>${jag(`${x.w} W - ${x.l} L`,n+'v')}</i></div>`}).join(''):'<div class="gf" style="--r:-2deg;--x:0px;--s:.9;text-align:center"><b>BEAT THE MACHINE?</b></div>'}</section>`}
 function fmtD(d){try{const t=new Date(d+'T12:00:00');return t.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
