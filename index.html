@@ -1656,7 +1656,7 @@ function leaderboard(b,done){
   const el=document.createElement('div');el.className='lboard';el.style.setProperty('--rh',rowH+'px');el.style.setProperty('--n',live.length);
   const plate=(c,t)=>`<span class="${c}"><em>${t}</em></span>`;
   el.innerHTML=`<div class="lb-frame">${reg?'<div class="lb-head"><span>Trail register</span></div><div class="lb-cols"><span>#</span><span>Hiker</span><span>Miles</span><span>Behind</span></div>'
-      :'<div class="lb-head"><small>The</small><span>Take a Hike Open</span></div><div class="lb-cols"><span>Pos</span><span>Player</span><span>Score</span><span>Back</span></div>'}
+      :'<div class="lb-head"><span>Leaderboard</span></div><div class="lb-cols"><span>Pos</span><span>Player</span><span>Score</span><span>Back</span></div>'}
     <div class="lb-rows">${before.map((r,k)=>`<div class="lb-row" data-i="${r.i}" style="--y:${k}">${plate('lp',pos(before,r))}${plate('ln',esc(r.name))}${plate('ls',r.score.toLocaleString())}${plate('lk',back(before,r))}</div>`).join('')}</div></div>`;
   felt.appendChild(el);
   requestAnimationFrame(()=>{felt.classList.add('board-on');el.classList.add('in')});
