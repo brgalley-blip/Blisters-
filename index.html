@@ -1109,6 +1109,54 @@ body.trail #toast{background:#2b2116ee;color:#efe6d1}
 .lboard{padding:8px!important}.lb-frame{padding-left:8px!important;padding-right:8px!important}
 body.trail .lb-cols,body.trail .lb-row{grid-template-columns:30px minmax(0,1fr) 92px 62px!important}
 body.trail .lboard{padding:12px 16px!important}body.trail .lb-frame{padding:26px 14px 16px 40px!important}
+/* badges: brass medals in the parlor */
+#badgeSheet .rb{background:radial-gradient(120% 60% at 50% 0%,#ffffff12,transparent 60%),repeating-linear-gradient(92deg,#0000001a 0 2px,transparent 2px 7px,#ffffff06 7px 8px,transparent 8px 15px),var(--noise),linear-gradient(180deg,#4a2c1c,#2e1a10)!important;color:#f3e6c4}
+#badgeSheet .rb>h2{display:table;margin:4px auto 14px!important;padding:8px 26px;border-radius:4px;font-family:"DM Serif Display",Georgia,serif!important;font-size:24px!important;letter-spacing:.06em;color:#3a2a0e!important;text-shadow:0 1px 0 #fff3c8aa!important;
+  background:linear-gradient(180deg,#f6e3a6,#d9b45e 45%,#b88d38 55%,#e2c375);box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #7a5718,0 3px 6px #000a}
+#badgeWho{background:#1d100a!important;border:1px solid #00000080!important;margin-bottom:4px}#badgeWho:empty{display:none}
+#badgeWho button{color:#cbb07a!important;font-family:"DM Serif Display",Georgia,serif}
+#badgeWho button[aria-pressed=true]{background:linear-gradient(180deg,#f6e3a6,#d4ad57 55%,#b88d38)!important;color:#3a2a0e!important}
+#badgeBody h3{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;color:#e2c375!important;letter-spacing:.06em;font-size:18px!important;margin:16px 0 8px!important;text-align:center}
+#badgeBody h3 small{font-family:"Manrope",sans-serif;font-size:12px;color:#cbb07a;letter-spacing:0;margin-left:6px}
+.pbs{border-radius:6px;background:#00000033;box-shadow:inset 0 1px 3px #000a;padding:4px 12px}
+.pbr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:14px}.pbr:last-child{border:0}
+.pbr span{color:#e6d6b0}.pbr b{color:#f6e7bf;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:16px;text-align:right}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.md{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.md strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:14px;color:#f3e6c4;line-height:1.15}
+.md small{font-size:11px;line-height:1.25;color:#bfa77a}
+.md:not(.got) strong{color:#a89470}
+.medal{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-style:normal;
+  background:radial-gradient(circle at 50% 50%,#3a2a14 0 52%,#2a1d0e 53% 60%,#4a3820 61% 100%);box-shadow:inset 0 2px 4px #000c,0 1px 0 #ffffff14;opacity:.55}
+.medal b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;color:#8a7650;text-shadow:0 -1px 0 #000a}
+.medal.on{opacity:1;background:radial-gradient(circle at 35% 30%,#fff6d0 0 6%,transparent 22%),radial-gradient(circle at 50% 50%,#e9c873 0 50%,#9b7428 51% 55%,#f4dc96 56% 62%,#b88d38 63% 100%);box-shadow:0 3px 0 #5a3d12,0 8px 14px -4px #000c,inset 0 -2px 3px #7a5718}
+.medal.on b{color:#4a330c;text-shadow:0 1px 0 #fff3c8aa}
+/* badge toast */
+#bpop{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:90;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:16px;max-width:calc(100vw - 24px);
+  background:linear-gradient(180deg,#3a2416,#24150c);color:#f3e6c4;box-shadow:0 0 0 1px #d4ad57aa,0 14px 30px #000c;transition:transform .5s cubic-bezier(.2,.9,.25,1.15);pointer-events:none}
+#bpop.on{transform:translate(-50%,0)}
+#bpop .medal{width:48px;height:48px;flex:none}#bpop .medal b{font-size:17px}
+#bpop span{display:flex;flex-direction:column;min-width:0}#bpop small{font-size:11px;color:#cbb07a;font-weight:700;letter-spacing:.04em}
+#bpop strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;line-height:1.1}#bpop em{font-style:normal;font-size:12px;color:#e0cfa6}
+.recs.bdg b{color:#d4ad57}
+/* on the trail: embroidered patches on the shelter wall */
+body.trail #badgeSheet .rb{color:#efe2c6;background:linear-gradient(180deg,#0000 0 62px,#00000059 62px 64px,#ffffff10 64px 65px,#0000 65px) 0 0/100% 66px,repeating-linear-gradient(178.5deg,#00000014 0 1px,transparent 1px 5px,#ffffff08 5px 6px,transparent 6px 13px),var(--grain),linear-gradient(180deg,#6f6352,#5b5040 50%,#4c4236)!important;background-blend-mode:normal,normal,soft-light,normal!important}
+body.trail #badgeSheet .rb::before,body.trail #badgeSheet .rb::after{display:none!important}
+body.trail #badgeSheet .rb>h2{background:none;box-shadow:none;padding:0;font-family:"National Park",sans-serif!important;font-weight:700;font-size:30px!important;letter-spacing:.12em;text-transform:uppercase;color:#d8c19b!important;filter:url(#gouge);text-shadow:none!important;-webkit-text-stroke:0!important}
+body.trail #badgeWho{background:#00000033!important;border:0!important}body.trail #badgeWho button{font-family:"National Park",sans-serif;color:#e8d6b6!important}
+body.trail #badgeWho button[aria-pressed=true]{background:#4f7a43!important;color:#f4ecd8!important}
+body.trail #badgeBody h3{font-family:"National Park",sans-serif!important;font-weight:700!important;color:#e8d6b6!important;text-transform:uppercase;letter-spacing:.1em}
+body.trail .pbs{background:#00000026}body.trail .pbr span{color:#e8d6b6}body.trail .pbr b{font-family:"National Park",sans-serif;font-weight:700;color:#f4ecd8}
+body.trail .md strong{font-family:"National Park",sans-serif;font-weight:700;color:#f4ecd8}body.trail .md small{color:#d8c7a4}body.trail .md:not(.got) strong{color:#b8a888}
+body.trail .medal{background:none;box-shadow:none;border:2px dashed #d8c19b66;opacity:.6}
+body.trail .medal b{font-family:"Patrick Hand",cursive;font-size:22px;color:#d8c19b99;text-shadow:none}
+body.trail .medal.on{opacity:1;border:0;background:radial-gradient(circle,#00000000 0 62%,#00000000 63%),repeating-radial-gradient(circle,#ffffff10 0 1px,transparent 1px 3px),radial-gradient(circle,#c4622d 0 60%,#2f4a2a 61% 100%);
+  box-shadow:inset 0 0 0 3px #2f4a2a,inset 0 0 0 5px #e9dcc0,inset 0 0 0 6px #2f4a2a,0 3px 6px #000a}
+body.trail .medal.on b{color:#f6ecd4;text-shadow:0 1px 1px #0008}
+body.trail #bpop{background:linear-gradient(180deg,#3b3328,#2a241c);box-shadow:0 0 0 1px #c4622daa,0 14px 30px #000c;color:#f4ecd8}
+body.trail #bpop strong{font-family:"National Park",sans-serif;font-weight:700}
+.hero .logo{white-space:nowrap;font-size:clamp(40px,11.5vw,64px)!important}
+body.trail .hero .logo{font-size:clamp(46px,14vw,72px)!important}
 </style>
 </head>
 <body>
@@ -1177,7 +1225,7 @@ body.trail .lboard{padding:12px 16px!important}body.trail .lb-frame{padding:26px
     <div class="foot">
       <button class="btn brass wide" id="cpuBtn">Play the computer</button>
       <button class="btn secondary wide" id="otherBtn">Pass and play</button>
-      <div class="links"><button class="link" id="rulesBtn1">How to play</button><button class="link" id="bookBtn">Record book</button><button class="link" id="setBtn1">Settings</button></div>
+      <div class="links"><button class="link" id="rulesBtn1">How to play</button><button class="link" id="bookBtn">Record book</button><button class="link" id="badgeBtn">Badges</button><button class="link" id="setBtn1">Settings</button></div>
     </div>
   </section>
 
@@ -1251,6 +1299,14 @@ body.trail .lboard{padding:12px 16px!important}body.trail .lb-frame{padding:26px
   <button class="mini wide" id="spdReset" style="margin-top:8px">Reset to default</button>
   <button class="btn brass wide" data-close>Done</button>
   <button class="ver" id="verTap" aria-label="Version">Version 2.0</button>
+</div></div>
+
+<div class="scrim" id="badgeSheet" hidden><div class="sheet paper rb bdgs" role="dialog" aria-label="Badges">
+  <div class="grab"></div>
+  <h2>Badges</h2>
+  <div class="seg full" id="badgeWho" role="group" aria-label="Player"></div>
+  <div id="badgeBody"></div>
+  <button class="btn primary wide" style="margin-top:16px" data-close>Done</button>
 </div></div>
 
 <div class="scrim" id="bookSheet" hidden><div class="sheet paper rb" role="dialog" aria-label="Record book">
@@ -1353,9 +1409,9 @@ function migrate(r){
   const bk0=r.book&&typeof r.book==='object'?r.book:{},cp0=r.cpu&&typeof r.cpu==='object'?r.cpu:{};
   if(!r.real&&typeof r.Brett==='number'){
     const cB=app.filter(g=>g.w==='Brett').length,cK=app.filter(g=>g.w==='Kate').length;
-    return{real:{Brett:Math.max(0,r.Brett-cB),Kate:Math.max(0,r.Kate-cK)},next:r.next==='Kate'?'Kate':'Brett',games:app,book:bk0,cpu:cp0};
+    return{real:{Brett:Math.max(0,r.Brett-cB),Kate:Math.max(0,r.Kate-cK)},next:r.next==='Kate'?'Kate':'Brett',games:app,book:bk0,cpu:cp0,badges:{},pb:{}};
   }
-  if(r.real&&typeof r.real.Brett==='number')return{real:{Brett:+r.real.Brett||0,Kate:+r.real.Kate||0},next:r.next==='Kate'?'Kate':'Brett',games:app,book:bk0,cpu:cp0};
+  if(r.real&&typeof r.real.Brett==='number')return{real:{Brett:+r.real.Brett||0,Kate:+r.real.Kate||0},next:r.next==='Kate'?'Kate':'Brett',games:app,book:bk0,cpu:cp0,badges:r.badges&&typeof r.badges==='object'?r.badges:{},pb:r.pb&&typeof r.pb==='object'?r.pb:{}};
   return null;
 }
 const TRAIL_ONLY=/*TRAILONLY*/false;let savedTheme='club',trailOpen=false;
@@ -1529,13 +1585,14 @@ function roll(){
   // where each die comes to rest: shuffled left-to-right order plus a little drift (looks only, never affects scoring)
   const order=[...r];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   S.lay={};order.forEach((id,k)=>S.lay[id]={o:k,y:+(Math.random()*2-1).toFixed(2),x:Math.round(Math.random()*4)});
-  S.rolled=r;S.hot=null;S.flash=null;S.callout=null;S.anim=true;S.bad=false;P().rolls=(P().rolls||0)+1;
+  S.rolled=r;S.hot=null;S.flash=null;S.callout=null;S.anim=true;S.bad=false;P().rolls=(P().rolls||0)+1;S.tr=(S.tr||0)+1;if(S.tr===8)award(P(),'marathon');if(S.tr===12)award(P(),'iron');
   rattle(r.length);buzz(15);
   const pool=[...S.kept,...r].map(id=>S.vals[id]);
   const cnt=v=>pool.filter(x=>x===v).length;
   const scoring=r.filter(id=>cnt(S.vals[id])>=2);
   if(!scoring.length){
     const lost=pending();setTimeout(()=>{sfxPlay('error',.85);buzz([40,30,90])},420*M());
+    endTurn(P(),0);
     const fl={kind:'Blisters',tone:'red',rail:[...S.kept],pit:r,id:uid()};
     return holdThen(fl,lost,()=>next('',true,fl));
   }
@@ -1550,7 +1607,7 @@ function roll(){
     return holdThen(fl,pending(),()=>next('',true,fl));
   }
   if(S.kept.length===6){
-    const g=score(S.kept);S.turn+=g;S.hot={ids:[...S.kept],pts:g};S.kept=[];S.phase='must';
+    const g=score(S.kept);S.turn+=g;S.hot={ids:[...S.kept],pts:g};S.kept=[];S.phase='must';S.hotN=(S.hotN||0)+1;award(P(),'rollover');if(S.hotN>=2)award(P(),'double');
     S.msg='';
   }else{S.phase=S.kept.length%2?'must':'can';S.msg=''}
   show();
@@ -1560,7 +1617,7 @@ function bank(){
   if(busy||S.phase!=='can')return;
   const pts=pending(),p=P(),before=p.score;
   const oMax=Math.max(0,...S.players.filter((q,i)=>i!==S.cur&&!q.out).map(q=>q.score));
-  p.score+=pts;buzz(20);
+  p.score+=pts;buzz(20);endTurn(p,pts);trackDown();
   if(p.score>=S.goal)return finish(S.cur,`${p.name} banked ${pts} to reach ${p.score.toLocaleString()}.`);
   let fl=null,board=null;
   const leadChange=oMax>0&&before<=oMax&&p.score>oMax;
@@ -1595,7 +1652,7 @@ function next(pre,bad,flash){
   let i=S.cur;
   for(let k=0;k<S.players.length;k++){i=(i+1)%S.players.length;if(!S.players[i].out)break}
   if(S.players[i].out)return finish(-1,pre);
-  S.cur=i;S.turn=0;S.kept=[];S.hot=null;S.callout=null;S.phase='start';S.bad=bad;S.flash=flash;S.anim=!!flash;S.stage=null;S.landing=[];
+  S.cur=i;S.turn=0;S.tr=0;S.hotN=0;S.kept=[];S.hot=null;S.callout=null;S.phase='start';S.bad=bad;S.flash=flash;S.anim=!!flash;S.stage=null;S.landing=[];
   S.msg=pre;
   show();
 }
@@ -1607,6 +1664,7 @@ function finish(wi,why){
     REC.games.push({d:new Date().toISOString().slice(0,10),w,s:sc,first:S.players[S.first].name,goal:S.goal});
     REC.next=other(S.players[S.first].name);S.logged=true;saveRec();
   }else if(!S.bk){setup.rot=((setup.rot||0)+1)%Math.max(1,S.players.length)}
+  if(!S.statsDone){S.statsDone=true;S.newBadges=S.newBadges||[];gameStats(wi)}
   if(wi>=0&&!S.recorded){S.recorded=true;S.newRecs=bookIt(wi);
     const W=S.players[wi];
     if(!S.bk&&S.players.some(p=>p.cpu)&&S.players.some(p=>!p.cpu)){
@@ -1619,6 +1677,54 @@ function finish(wi,why){
 }
 
 function bookLists(g){REC.book=REC.book||{};const b=REC.book[g]=REC.book[g]||{};['rolls','margin'].forEach(k=>{if(b[k]&&!Array.isArray(b[k]))b[k]=[b[k]];b[k]=(b[k]||[]).filter(x=>x&&!x.cpu)});return b}
+/* badges and personal bests, for people only (never the computer) */
+const BADGES=[['firstwin','First Win','Win a game','1'],['hat','Hat Trick','Win 3 games in a row','3'],['onroll','On a Roll','Win 5 games in a row','5'],['unstop','Unstoppable','Win 10 games in a row','10'],
+ ['bigbank','Big Bank','Bank 300 in one turn','300'],['highroller','High Roller','Bank 500 in one turn','500'],['jackpot','Jackpot','Bank 1,000 in one turn','1K'],
+ ['rollover','Roll Over','Score all six dice and roll them again','6'],['double','Double Over','Roll over twice in one turn','2×'],
+ ['marathon','Marathon','Roll 8 times in one turn','8'],['iron','Iron Nerve','Roll 12 times in one turn','12'],
+ ['rout','Rout','Win by half the goal or more','½'],['shutout','Shutout','Win with every opponent still at 0','0'],
+ ['quick','Quick Work','Win in 10 turns or fewer (to 1,000; scaled to the goal)','10'],['lightning','Lightning','Win in 6 turns or fewer (to 1,000; scaled)','6'],
+ ['comeback','Comeback','Win after trailing by 300 or more','↑'],['house','Beat the House','Win 10 games against the computer','H']];
+const BMAP=Object.fromEntries(BADGES.map(b=>[b[0],b]));
+function pbOf(n){REC.pb=REC.pb||{};return REC.pb[n]=REC.pb[n]||{games:0,wins:0,streak:0,bestStreak:0,bestTurn:0,mostRolls:0,bestMargin:0,highScore:0,fewTurns:{}}}
+function award(p,id){if(!p||p.cpu||!S)return;REC.badges=REC.badges||{};const mine=REC.badges[p.name]=REC.badges[p.name]||{};if(mine[id])return;
+  mine[id]=new Date().toISOString().slice(0,10);saveRec();const b=BMAP[id];(S.newBadges=S.newBadges||[]).push(`${p.name}: ${b[1]}`);badgePop(p.name,b)}
+function endTurn(p,pts){p.turns=(p.turns||0)+1;if(p.cpu)return;const pb=pbOf(p.name);
+  if(pts>pb.bestTurn)pb.bestTurn=pts;if((S.tr||0)>pb.mostRolls)pb.mostRolls=S.tr||0;saveRec();
+  if(pts>=300)award(p,'bigbank');if(pts>=500)award(p,'highroller');if(pts>=1000)award(p,'jackpot')}
+function trackDown(){const live=S.players.filter(q=>!q.out);live.forEach(q=>{const top=Math.max(...live.filter(o=>o!==q).map(o=>o.score),0);q.maxDown=Math.max(q.maxDown||0,top-q.score)})}
+function gameStats(wi){const W=wi>=0?S.players[wi]:null,others=S.players.filter((q,i)=>i!==wi);
+  S.players.filter(q=>!q.cpu).forEach(q=>{const pb=pbOf(q.name);pb.games++;if(q.score>pb.highScore)pb.highScore=q.score;if(q!==W)pb.streak=0});
+  if(W&&!W.cpu){const pb=pbOf(W.name);pb.wins++;pb.streak++;pb.bestStreak=Math.max(pb.bestStreak,pb.streak);
+    const ru=others.length?Math.max(...others.map(q=>q.score)):0,m=W.score-ru;if(m>pb.bestMargin)pb.bestMargin=m;
+    const t=W.turns||0,k=String(S.goal);if(t&&(!pb.fewTurns[k]||t<pb.fewTurns[k]))pb.fewTurns[k]=t;
+    award(W,'firstwin');if(pb.streak>=3)award(W,'hat');if(pb.streak>=5)award(W,'onroll');if(pb.streak>=10)award(W,'unstop');
+    if(others.length&&m>=S.goal/2)award(W,'rout');if(others.length&&others.every(q=>q.score===0))award(W,'shutout');
+    if(t&&t<=Math.round(S.goal/100))award(W,'quick');if(t&&t<=Math.round(S.goal/166))award(W,'lightning');
+    if((W.maxDown||0)>=300)award(W,'comeback');
+    if(others.some(q=>q.cpu)&&((REC.cpu&&REC.cpu[W.name]&&REC.cpu[W.name].w)||0)+1>=10)award(W,'house')}
+  saveRec()}
+let popQ=[],popOn=false;
+function badgePop(name,b){popQ.push([name,b]);if(!popOn)nextPop()}
+function nextPop(){const it=popQ.shift();if(!it){popOn=false;return}popOn=true;const [name,b]=it;
+  let el=$('bpop');if(!el){el=document.createElement('div');el.id='bpop';document.body.appendChild(el)}
+  el.innerHTML=`<i class="medal on"><b>${b[3]}</b></i><span><small>${esc(name)} earned a badge</small><strong>${b[1]}</strong><em>${b[2]}</em></span>`;
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');if(sfx&&ac())play('level-up',{gain:.45});buzz([15,40,15]);
+  setTimeout(()=>{el.classList.remove('on');setTimeout(nextPop,450)},2900)}
+let badgeWho=null;
+function drawBadges(){const names=Object.keys(REC.pb||{}).sort((a,b)=>(REC.pb[b].games||0)-(REC.pb[a].games||0));
+  if(!names.length){$('badgeBody').innerHTML='<p class="none">Finish a game and badges start here.</p>';$('badgeWho').innerHTML='';return}
+  if(!names.includes(badgeWho))badgeWho=names[0];
+  $('badgeWho').innerHTML=names.length>1?names.map(n=>`<button data-who="${esc(n)}" aria-pressed="${n===badgeWho}">${esc(n)}</button>`).join(''):'';
+  $('badgeWho').style.setProperty('--k',Math.min(names.length,4));
+  const pb=pbOf(badgeWho),mine=(REC.badges||{})[badgeWho]||{},n=Object.keys(mine).length;
+  const ft=Object.entries(pb.fewTurns||{}).sort((a,b)=>a[0]-b[0]).map(([g,t])=>`<div class="pbr"><span>Fewest turns to win ${(+g).toLocaleString()}</span><b>${t}</b></div>`).join('');
+  $('badgeBody').innerHTML=`<h3>${esc(badgeWho)}</h3>
+    <div class="pbs"><div class="pbr"><span>Games won</span><b>${pb.wins} of ${pb.games}</b></div><div class="pbr"><span>Win streak</span><b>${pb.streak} now, best ${pb.bestStreak}</b></div>
+    <div class="pbr"><span>Highest-scoring turn</span><b>${pb.bestTurn.toLocaleString()}</b></div><div class="pbr"><span>Most rolls in a turn</span><b>${pb.mostRolls}</b></div>
+    <div class="pbr"><span>Biggest margin</span><b>${pb.bestMargin?'+'+pb.bestMargin.toLocaleString():'none yet'}</b></div><div class="pbr"><span>Highest final score</span><b>${pb.highScore.toLocaleString()}</b></div>${ft}</div>
+    <h3>Badges <small>${n} of ${BADGES.length}</small></h3>
+    <div class="medals">${BADGES.map(b=>`<div class="md ${mine[b[0]]?'got':''}"><i class="medal ${mine[b[0]]?'on':''}"><b>${b[3]}</b></i><strong>${b[1]}</strong><small>${mine[b[0]]?mdy(mine[b[0]]):b[2]}</small></div>`).join('')}</div>`}
 function bookIt(wi){
   const g=S.goal;if(![500,1000,2145].includes(g))return[];
   const w=S.players[wi];if(w.cpu)return[];   // computer players are never eligible
@@ -2043,7 +2149,7 @@ function drawOver(){
   const ranked=[...S.players].sort((a,b)=>(a.out-b.out)||b.score-a.score);
   let rec='';
   if(S.bk)rec=`<div class="tally" style="margin:16px 0 4px">${tSide('Brett',appWins('Brett')+REC.real.Brett)}<span class="vs">all<br>games</span>${tSide('Kate',appWins('Kate')+REC.real.Kate,true)}</div><p class="next" style="margin:8px 0 0"><span><b>${REC.next}</b> starts the next game.</span></p>`;
-  $('overCard').innerHTML=`<div class="grab"></div><h2>${w?esc(w.name)+' wins':'No winner'}</h2><p>${esc(S.why||'')}</p>${ranked.map(q=>`<div class="res" style="--c:${q.c}"><span><i class="dot"></i><div class="rn">${esc(q.name)}${q.out?(theme==='trail'?' (bailed)':' (deep-sixed)'):''}<small>${q.rolls||0} roll${(q.rolls||0)===1?'':'s'}</small></div></span><span>${q.score.toLocaleString()}</span></div>`).join('')}${S.newRecs&&S.newRecs.length?`<div class="recs"><b>${S.newRecs.some(t=>t.startsWith('New'))?'New record!':'Into the record book'}</b>${S.newRecs.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}${rec}<div class="actions" style="margin-top:18px"><button class="btn primary" id="again">Play again</button><button class="btn secondary" id="toHome">Home</button></div>`;
+  $('overCard').innerHTML=`<div class="grab"></div><h2>${w?esc(w.name)+' wins':'No winner'}</h2><p>${esc(S.why||'')}</p>${ranked.map(q=>`<div class="res" style="--c:${q.c}"><span><i class="dot"></i><div class="rn">${esc(q.name)}${q.out?(theme==='trail'?' (bailed)':' (deep-sixed)'):''}<small>${q.rolls||0} roll${(q.rolls||0)===1?'':'s'}</small></div></span><span>${q.score.toLocaleString()}</span></div>`).join('')}${S.newRecs&&S.newRecs.length?`<div class="recs"><b>${S.newRecs.some(t=>t.startsWith('New'))?'New record!':'Into the record book'}</b>${S.newRecs.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}${S.newBadges&&S.newBadges.length?`<div class="recs bdg"><b>New badge${S.newBadges.length>1?'s':''}</b>${S.newBadges.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}${rec}<div class="actions" style="margin-top:18px"><button class="btn primary" id="again">Play again</button><button class="btn secondary" id="toHome">Home</button></div>`;
   $('over').hidden=false;
   $('again').onclick=()=>startGame(S.players.map(q=>({name:q.name,cpu:q.cpu})));
   $('toHome').onclick=()=>{S=null;show()};
@@ -2191,6 +2297,8 @@ $('verTap').onclick=()=>{const now=Date.now();if(now-verT>1500)verN=0;verT=now;v
   if(verN>=7){verN=0;trailOpen=true;theme='trail';applyTheme();store();drawAudio&&drawAudio();if(music){stopBg();startBg()}toast('You found the trail. Welcome to Blisters.');if(sfx&&ac())play('achievement',{gain:.5});buzz([20,60,20,60,40])}};
 function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 $('trailBg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTrailBg(b.dataset.v)});
+$('badgeBtn').onclick=()=>{drawBadges();open('badgeSheet');$('badgeSheet').querySelector('.sheet').scrollTop=0};
+$('badgeWho').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){badgeWho=b.dataset.who;drawBadges()}});
 $('bookBtn').onclick=()=>{drawBook();open('bookSheet');$('bookSheet').querySelector('.sheet').scrollTop=0};
 $('histBtn').onclick=()=>{drawHist();$('bkup').hidden=true;open('histSheet')};
 $('undoBtn').onclick=()=>{const x=REC.games.pop();if(!x)return;REC.next=x.first||REC.next;saveRec();drawHist();drawHome()};
