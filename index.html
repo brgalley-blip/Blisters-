@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#24150c">
-<title>Blisters Dice</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16271f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Parlor Dice</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#24150c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* VOICE: game night at the kitchen table — tactile, warm, uncluttered
    IDEA: walnut table under a lamp, a felt dice tray with a bevelled rim, paper score cards
@@ -1094,6 +1094,12 @@ body.trail #bookSheet .gf small{display:inline-block;font-weight:700;font-size:.
 body.trail #bookSheet .gf.hand{font-family:"Patrick Hand",cursive;font-size:calc(22px*var(--s))}
 body.trail #bookSheet .gf.hand b{letter-spacing:.03em;font-weight:400}body.trail #bookSheet .gf.hand i{font-weight:400}
 body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r));font-family:"Patrick Hand",cursive;font-size:17px;letter-spacing:.06em;color:#d8c19b;opacity:.3;filter:url(#gouge);white-space:nowrap;pointer-events:none}
+#home>.panel,.hero .themeSeg{display:none!important}
+.ver{display:block;margin:16px auto 2px;background:none;border:0;color:var(--mute);font-size:12px;opacity:.6;padding:6px 14px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:80;padding:10px 18px;border-radius:999px;background:#1b130dee;color:#f3e6c4;font-weight:700;font-size:14px;box-shadow:0 8px 24px #000a;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body.trail #toast{background:#2b2116ee;color:#efe6d1}
+.foot #cpuBtn{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1147,7 +1153,7 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
   <!-- HOME -->
   <section id="home">
     <div class="hero">
-      <div><h1 class="logo" id="logo">Blisters</h1><p>Match dice. Stack points. Know when to stop.</p><div class="seg themeSeg" role="group" aria-label="Table style"><button data-v="club">Clubhouse</button><button data-v="trail">Trail shelter</button></div></div>
+      <div><h1 class="logo" id="logo">Parlor Dice</h1><p>Match dice. Stack points. Know when to stop.</p></div>
       <div class="heroDice" id="heroDice"></div>
     </div>
     <button class="resume paper" id="resumeBtn" hidden></button>
@@ -1160,7 +1166,8 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
       <button class="btn brass wide" id="bkStart">Play Brett vs Kate</button>
     </div>
     <div class="foot">
-      <button class="btn secondary wide" id="otherBtn">Play someone else</button>
+      <button class="btn brass wide" id="cpuBtn">Play the computer</button>
+      <button class="btn secondary wide" id="otherBtn">Pass and play</button>
       <div class="links"><button class="link" id="rulesBtn1">How to play</button><button class="link" id="bookBtn">Record book</button><button class="link" id="setBtn1">Settings</button></div>
     </div>
   </section>
@@ -1168,7 +1175,7 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
   <!-- GAME -->
   <section id="game" hidden>
     <div class="top">
-      <div class="mark" id="mark">Blisters</div>
+      <div class="mark" id="mark">Parlor Dice</div>
       <button class="icon" id="musBtn" aria-label="Background music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg></button>
       <button class="icon" id="setBtn2" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <button class="icon" id="rulesBtn2" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg></button>
@@ -1206,10 +1213,10 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
     <li><b>Same number, same colour:</b> 10 × the number. Two red 5s score 50.</li>
     <li><b>Same number, different colours:</b> face value. A blue 4 and a white 4 score 8.</li>
     <li>With 2 or 4 dice set aside you can bank or roll again. With 3 or 5 you must roll.</li>
-    <li><b>Blisters:</b> a roll that adds nothing ends your turn and you lose the points from that turn. Banked points are safe.</li>
+    <li><b class="bustWord">Busted:</b> a roll that adds nothing ends your turn and you lose the points from that turn. Banked points are safe.</li>
     <li>If all six dice score, those points are added to your turn and you roll all six again.</li>
     <li><b>Six sixes</b> set aside means you bail and are out of the game.</li>
-    <li>The first player to bank enough to reach the goal wins. The starting player alternates each game.</li>
+    <li>The first player to bank enough to reach the goal wins.</li>
   </ul>
   <p class="credit">Dice sounds from 3D Dice (MIT licence). Effects from the Wubble community sound library (CC0). Applause, birdsong and campfire recordings from the ESC-50 dataset by Karol Piczak (CC BY-NC 3.0, from Freesound).</p>
   <button class="btn primary wide" data-close>Got it</button>
@@ -1223,7 +1230,7 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
   <div class="toggles">
     <button class="tg" role="switch" data-key="music"><span><b>Background sound</b><small id="bgDesc">Mellow electric piano lounge loop</small></span><i></i></button>
     <div class="seg full" id="trailBg" style="--k:2;margin:2px 0 6px" role="group" aria-label="Trail background sound" hidden><button data-v="birds">Birdsong</button><button data-v="fire">Campfire</button></div>
-    <button class="tg" role="switch" data-key="sfx"><span><b>Sound effects</b><small>Blisters, Leader, banking, winning</small></span><i></i></button>
+    <button class="tg" role="switch" data-key="sfx"><span><b>Sound effects</b><small>Busts, lead changes, banking, winning</small></span><i></i></button>
     <button class="tg" role="switch" data-key="dice"><span><b>Dice sounds</b><small>Rolling and landing</small></span><i></i></button>
     <button class="tg" role="switch" data-key="pick"><span><b>Set aside dice yourself</b><small>Tap each scoring die into the tray, like at the table</small></span><i></i></button>
     <button class="tg" role="switch" data-key="shake"><span><b>Shake phone to roll</b><small>Give the phone a shake when it's your roll</small></span><i></i></button>
@@ -1234,6 +1241,7 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
   <div class="rangeLbl"><span>Slower</span><b id="spdVal"></b><span>Faster</span></div>
   <button class="mini wide" id="spdReset" style="margin-top:8px">Reset to default</button>
   <button class="btn brass wide" data-close>Done</button>
+  <button class="ver" id="verTap" aria-label="Version">Version 2.0</button>
 </div></div>
 
 <div class="scrim" id="bookSheet" hidden><div class="sheet paper rb" role="dialog" aria-label="Record book">
@@ -1273,8 +1281,7 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
 
 <div class="scrim" id="others" hidden><div class="sheet paper" role="dialog" aria-label="Play someone else">
   <div class="grab"></div>
-  <h2>Play someone else</h2>
-  <p class="bkNote">Add people or computer players. These games don't count toward the Brett vs Kate record.</p>
+  <h2 id="othersH">Pass and play</h2>
   <div id="plist"></div>
   <button class="add" id="addP">Add player</button>
   <p class="lbl">Goal score</p>
@@ -1342,12 +1349,12 @@ function migrate(r){
   if(r.real&&typeof r.real.Brett==='number')return{real:{Brett:+r.real.Brett||0,Kate:+r.real.Kate||0},next:r.next==='Kate'?'Kate':'Brett',games:app,book:bk0,cpu:cp0};
   return null;
 }
-const TRAIL_ONLY=/*TRAILONLY*/false;let savedTheme='club';
-function store(){try{localStorage.setItem(KEY,JSON.stringify({S:S&&!S.over?S:keepS,setup,theme:TRAIL_ONLY?savedTheme:theme,trailBg,bookG,sfx,diceSnd,music,vib,speed,pickMode,shakeRoll}))}catch(e){}}
+const TRAIL_ONLY=/*TRAILONLY*/false;let savedTheme='club',trailOpen=false;
+function store(){try{localStorage.setItem(KEY,JSON.stringify({S:S&&!S.over?S:keepS,setup,trailOpen,theme:TRAIL_ONLY?savedTheme:theme,trailBg,bookG,sfx,diceSnd,music,vib,speed,pickMode,shakeRoll}))}catch(e){}}
 function saveRec(){try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){}}
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){if(o.setup){setup=Object.assign(setup,o.setup);(setup.players||[]).forEach(p=>{if(/^(Player|Bot) \d$/.test(p.name||''))p.name=''})}if(o.S&&!o.S.over)keepS=o.S;if(o.sound===false){sfx=false;diceSnd=false}if(o.sfx===false)sfx=false;if(o.diceSnd===false)diceSnd=false;if(o.music===true)music=true;if(o.theme==='trail')theme=savedTheme='trail';if(o.trailBg==='fire')trailBg='fire';if([500,1000,2145,'cpu'].includes(o.bookG))bookG=o.bookG;if(o.pickMode===true)pickMode=true;if(o.shakeRoll===false)shakeRoll=false;if(o.vib===false)vib=false;if(o.speed)speed=+o.speed||.75}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){if(o.setup){setup=Object.assign(setup,o.setup);(setup.players||[]).forEach(p=>{if(/^(Player|Bot) \d$/.test(p.name||''))p.name=''})}if(o.S&&!o.S.over)keepS=o.S;if(o.sound===false){sfx=false;diceSnd=false}if(o.sfx===false)sfx=false;if(o.diceSnd===false)diceSnd=false;if(o.music===true)music=true;if(o.trailOpen===true)trailOpen=true;if(o.theme==='trail'&&o.trailOpen===true)theme=savedTheme='trail';if(o.trailBg==='fire')trailBg='fire';if([500,1000,2145,'cpu'].includes(o.bookG))bookG=o.bookG;if(o.pickMode===true)pickMode=true;if(o.shakeRoll===false)shakeRoll=false;if(o.vib===false)vib=false;if(o.speed)speed=+o.speed||.75}}catch(e){}
 applySpeed();
-function applyTheme(){document.body.classList.toggle('trail',theme==='trail');document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='trail'?'#1d2b33':'#24150c');document.querySelectorAll('.themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===theme))}
+function applyTheme(){if(theme==='trail'&&!trailOpen)theme='club';const tr=theme==='trail';document.body.classList.toggle('trail',tr);$('logo').textContent=tr?'Blisters':'Parlor Dice';$('mark').textContent=tr?'Blisters':'Parlor Dice';document.title=tr?'Blisters':'Parlor Dice';document.querySelectorAll('.bustWord').forEach(b=>b.textContent=tr?'Blisters:':'Busted:');document.querySelectorAll('.themeHead,#settings .themeSeg').forEach(el=>el.style.display=trailOpen?'':'none');document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='trail'?'#1d2b33':'#24150c');document.querySelectorAll('.themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===theme))}
 try{const m=migrate(JSON.parse(localStorage.getItem(RKEY)||'null'));if(m){REC=m;saveRec()}}catch(e){}
 if(keepS){keepS.stage=null;keepS.anim=false}
 const appWins=n=>REC.games.filter(g=>g.w===n).length;
@@ -1490,7 +1497,7 @@ const freeIds=()=>[0,1,2,3,4,5].filter(i=>!S.kept.includes(i));
 const P=()=>S.players[S.cur];
 const sortIds=ids=>[...ids].sort((a,b)=>S.vals[a]-S.vals[b]||CORD[COLORS[a]]-CORD[COLORS[b]]||a-b);
 const pending=()=>S.turn+score(S.kept);
-const isBK=ps=>!TRAIL_ONLY&&ps.length===2&&ps.every(p=>!p.cpu)&&ps.map(p=>p.name.trim().toLowerCase()).sort().join()==='brett,kate';
+const isBK=ps=>false&&ps.length===2&&ps.every(p=>!p.cpu)&&ps.map(p=>p.name.trim().toLowerCase()).sort().join()==='brett,kate';
 
 function startGame(list){
   clearBoard(true);
@@ -1889,7 +1896,7 @@ function render(){
   if(st.dataset.k!==key){st.dataset.k=key;
     const red=co&&co.tone==='red';
     if(red&&!co.pd){const n=co.kind.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);co.pd=[];ord.forEach((li,k)=>co.pd[li]=Math.round(k*(180/n)+Math.random()*22))}
-    st.innerHTML=co&&!co.gone&&!(co.tone==='red'&&co.still)?`<div class="call ${co.tone||'red'}" role="img" aria-label="${co.kind}"><span class="ct">${co.kind}</span></div>`:'';
+    st.innerHTML=co&&!co.gone&&!(co.tone==='red'&&co.still)?`<div class="call ${co.tone||'red'}" role="img" aria-label="${co.kind==='Blisters'&&theme!=='trail'?'Busted':co.kind}"><span class="ct">${co.kind==='Blisters'&&theme!=='trail'?'Busted':co.kind}</span></div>`:'';
     if(fl&&fl.tone==='red'&&!fl.still)blisterFx(fl);
     if(co&&co.tone!=='red'&&co.tone!=='win'&&!co.gone){const id=co.id;setTimeout(()=>{const c=st.querySelector('.call');if(c&&st.dataset.k===id)c.classList.add('leave')},1900*M());setTimeout(()=>{co.gone=true;if(st.dataset.k===id)st.innerHTML=''},2350*M())}}
   const fr=freeIds().length;
@@ -2040,10 +2047,17 @@ function drawHome(){
   else $('resumeBtn').hidden=true;
 }
 const goalBtns=()=>GOALS.map(([v,l])=>`<button data-g="${v}" aria-pressed="${setup.goal===v}">${l}</button>`).join('');
+function modeList(m){const k=m==='cpu'?'cpuList':'passList';
+  if(!Array.isArray(setup[k])||!setup[k].length){const me=(setup.players||[]).find(p=>!p.cpu&&p.name)?.name||'';
+    setup[k]=m==='cpu'?[{name:me,cpu:false},{name:'',cpu:true}]:[{name:me,cpu:false},{name:'',cpu:false}]}
+  return setup[k]}
 function drawOthers(){
-  const nl=theme==='trail'?'trail name':'name';
-  $('plist').innerHTML=setup.players.map((p,i)=>`<div class="prow" style="--c:${PC[i%6]}"><div class="dot">${p.cpu?'🤖':ini(p.name||'?')}</div>${p.cpu?`<span class="pname cpu">Computer<small>gets its own ${nl}</small></span>`:`<button class="pname ${p.name?'':'empty'}" data-nm="${i}">${p.name?esc(p.name):'Add '+nl}</button>`}<div class="seg" role="group" aria-label="Player ${i+1} type"><button data-t="${i}" data-v="0" aria-pressed="${!p.cpu}">Human</button><button data-t="${i}" data-v="1" aria-pressed="${p.cpu}">CPU</button></div><button class="x" data-rm="${i}" aria-label="Remove ${esc(p.name)}" ${setup.players.length<2?'disabled':''}>×</button></div>`).join('');
-  $('addP').disabled=setup.players.length>=6;
+  const nl=theme==='trail'?'trail name':'name',cpu=setup.mode==='cpu';setup.players=modeList(setup.mode);const L=setup.players;
+  $('othersH').textContent=cpu?'Play the computer':'Pass and play';
+  const minN=cpu?2:2,canRm=(p,i)=>cpu?(p.cpu&&L.filter(q=>q.cpu).length>1):L.length>minN;
+  $('plist').innerHTML=L.map((p,i)=>`<div class="prow" style="--c:${PC[i%6]}"><div class="dot">${p.cpu?'🤖':ini(p.name||'?')}</div>${p.cpu?`<span class="pname cpu">Computer<small>gets its own ${nl}</small></span>`:`<button class="pname ${p.name?'':'empty'}" data-nm="${i}">${p.name?esc(p.name):'Add '+nl}</button>`}<button class="x" data-rm="${i}" aria-label="Remove" ${canRm(p,i)?'':'hidden'}>×</button></div>`).join('');
+  $('addP').textContent=cpu?'Add a computer':'Add player';
+  $('addP').disabled=cpu?L.filter(q=>q.cpu).length>=3:L.length>=6;
   $('goals2').innerHTML=goalBtns();
 }
 
@@ -2058,9 +2072,10 @@ $('goals2').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 let pendingStart=null;
 function tryStart(list){if(keepS){pendingStart=list;$('replaceTxt').textContent=`${keepS.players.map(q=>`${q.name} ${q.score.toLocaleString()}`).join(', ')}. Starting a new game discards it.`;closeAll();open('replace')}else startGame(list)}
 $('bkStart').onclick=()=>tryStart([{name:'Brett',cpu:false},{name:'Kate',cpu:false}]);
-$('otherBtn').onclick=()=>{drawOthers();open('others')};
+$('otherBtn').onclick=()=>{setup.mode='pass';drawOthers();open('others')};
+$('cpuBtn').onclick=()=>{setup.mode='cpu';drawOthers();open('others')};
 if(TRAIL_ONLY){$('otherBtn').textContent='Start a game';document.querySelector('#others h2').textContent='New game'}
-$('startOther').onclick=()=>{const k=setup.players.findIndex(p=>!p.cpu&&!p.name.trim());if(k>=0){askName(k,()=>$('startOther').onclick());return}tryStart(setup.players)};
+$('startOther').onclick=()=>{setup.players=modeList(setup.mode);const k=setup.players.findIndex(p=>!p.cpu&&!p.name.trim());if(k>=0){askName(k,()=>$('startOther').onclick());return}tryStart(setup.players)};
 $('replResume').onclick=()=>{closeAll();resume()};
 $('replNew').onclick=()=>{keepS=null;startGame(pendingStart)};
 function resume(){if(keepS){clearBoard(true);S=keepS;keepS=null;S.stage=null;S.anim=false;show()}}
@@ -2085,7 +2100,7 @@ $('plist').addEventListener('click',e=>{
   if(b.dataset.rm!==undefined)setup.players.splice(+b.dataset.rm,1);
   drawOthers();store();
 });
-$('addP').onclick=()=>{if(setup.players.length<6){setup.players.push({name:'',cpu:false});drawOthers();store()}};
+$('addP').onclick=()=>{const cpu=setup.mode==='cpu';if(cpu){if(setup.players.filter(q=>q.cpu).length<3)setup.players.push({name:'',cpu:true})}else if(setup.players.length<6)setup.players.push({name:'',cpu:false});drawOthers();store()};
 $('bankBtn').onclick=bank;
 const PREF={music:()=>music,sfx:()=>sfx,dice:()=>diceSnd,vib:()=>vib,pick:()=>pickMode,shake:()=>shakeRoll};
 function drawAudio(){const bd=$('bgDesc');if(bd)bd.textContent=theme==='trail'?(trailBg==='fire'?'A quiet campfire':'Peaceful birdsong'):'Mellow electric piano lounge loop';const tb=$('trailBg');if(tb){tb.hidden=theme!=='trail';tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===trailBg))}document.querySelectorAll('.tg').forEach(b=>b.setAttribute('aria-checked',PREF[b.dataset.key]()));const mb=$('musBtn');mb.setAttribute('aria-pressed',music);mb.classList.toggle('off',!music)}
@@ -2151,6 +2166,13 @@ function grafCpu(t){return `<section class="bkCat gw">${grafDoodles('cpu',2)}<h3
   return `<div class="gf" style="--r:${(r()*6-3).toFixed(1)}deg;--x:${Math.round(r()*40-20)}px;--s:1;text-align:${['left','center','right'][Math.floor(r()*3)]}"><b>${jag(n.toUpperCase().replace(/[<>&]/g,''),n+'b')}</b><i>${jag(`${x.w} W - ${x.l} L`,n+'v')}</i></div>`}).join(''):'<div class="gf" style="--r:-2deg;--x:0px;--s:.9;text-align:center"><b>BEAT THE MACHINE?</b></div>'}</section>`}
 function fmtD(d){try{const t=new Date(d+'T12:00:00');return t.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return d}}
 $('bookTabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;bookG=t.dataset.g==='cpu'?'cpu':+t.dataset.g;store();drawBook();if(sfx&&ac())play('toggle-on',{gain:.25})});
+/* the hidden trail: tap the version line seven times */
+let verN=0,verT=0;
+$('verTap').onclick=()=>{const now=Date.now();if(now-verT>1500)verN=0;verT=now;verN++;
+  if(trailOpen){toast('The trail is already open.');return}
+  if(verN>=4&&verN<7)toast(`${7-verN} more…`);
+  if(verN>=7){trailOpen=true;theme='trail';applyTheme();store();drawAudio&&drawAudio();if(music){stopBg();startBg()}toast('You found the trail. Welcome to Blisters.');if(sfx&&ac())play('achievement',{gain:.5});buzz([20,60,20,60,40])}};
+function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 $('trailBg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTrailBg(b.dataset.v)});
 $('bookBtn').onclick=()=>{drawBook();open('bookSheet');$('bookSheet').querySelector('.sheet').scrollTop=0};
 $('histBtn').onclick=()=>{drawHist();$('bkup').hidden=true;open('histSheet')};

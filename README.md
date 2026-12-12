@@ -1,8 +1,7 @@
-# Blisters
+# Parlor Dice
 
-A dice game for phones. Plays offline once installed.
+A push-your-luck dice game for phones. Plays offline once installed.
 
-- Blisters: https://brgalley-blip.github.io/Blisters-/
-- Blisters Trail: https://brgalley-blip.github.io/Blisters-/trail/
+Play: https://brgalley-blip.github.io/Blisters-/
 
-Open a link in Chrome on Android and choose "Install app" (on iPhone, Safari > Share > Add to Home Screen).
+On Android, open the link in Chrome and choose Install app or Add to home screen. On iPhone, Safari > Share > Add to Home Screen.
