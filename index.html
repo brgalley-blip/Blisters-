@@ -1100,6 +1100,15 @@ body.trail #bookSheet .gd{position:absolute;z-index:0;transform:rotate(var(--r))
 #toast.on{opacity:1;transform:translate(-50%,0)}
 body.trail #toast{background:#2b2116ee;color:#efe6d1}
 .foot #cpuBtn{margin-bottom:10px}
+.call .ct.swapOut{transition:opacity calc(.26s*var(--m,1)),transform calc(.26s*var(--m,1));opacity:0;transform:scale(.92)}
+.call .ct.swapIn{animation:callIn calc(.5s*var(--m,1)) cubic-bezier(.2,.8,.2,1) both}
+.ln em{padding:0 8px!important}
+.mark{white-space:nowrap}
+@media (max-width:400px){.mark{font-size:clamp(20px,6.4vw,28px)!important}}
+.lb-cols,.lb-row{grid-template-columns:36px minmax(0,1fr) 66px 52px!important;gap:4px!important}
+.lboard{padding:8px!important}.lb-frame{padding-left:8px!important;padding-right:8px!important}
+body.trail .lb-cols,body.trail .lb-row{grid-template-columns:30px minmax(0,1fr) 92px 62px!important}
+body.trail .lboard{padding:12px 16px!important}body.trail .lb-frame{padding:26px 14px 16px 40px!important}
 </style>
 </head>
 <body>
@@ -1215,7 +1224,7 @@ body.trail #toast{background:#2b2116ee;color:#efe6d1}
     <li>With 2 or 4 dice set aside you can bank or roll again. With 3 or 5 you must roll.</li>
     <li><b class="bustWord">Busted:</b> a roll that adds nothing ends your turn and you lose the points from that turn. Banked points are safe.</li>
     <li>If all six dice score, those points are added to your turn and you roll all six again.</li>
-    <li><b>Six sixes</b> set aside means you bail and are out of the game.</li>
+    <li><b>Six sixes</b> set aside <span class="bailTxt">deep-sixes you: game over, you're out</span>.</li>
     <li>The first player to bank enough to reach the goal wins.</li>
   </ul>
   <p class="credit">Dice sounds from 3D Dice (MIT licence). Effects from the Wubble community sound library (CC0). Applause, birdsong and campfire recordings from the ESC-50 dataset by Karol Piczak (CC BY-NC 3.0, from Freesound).</p>
@@ -1354,7 +1363,7 @@ function store(){try{localStorage.setItem(KEY,JSON.stringify({S:S&&!S.over?S:kee
 function saveRec(){try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){}}
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){if(o.setup){setup=Object.assign(setup,o.setup);(setup.players||[]).forEach(p=>{if(/^(Player|Bot) \d$/.test(p.name||''))p.name=''})}if(o.S&&!o.S.over)keepS=o.S;if(o.sound===false){sfx=false;diceSnd=false}if(o.sfx===false)sfx=false;if(o.diceSnd===false)diceSnd=false;if(o.music===true)music=true;if(o.trailOpen===true)trailOpen=true;if(o.theme==='trail'&&o.trailOpen===true)theme=savedTheme='trail';if(o.trailBg==='fire')trailBg='fire';if([500,1000,2145,'cpu'].includes(o.bookG))bookG=o.bookG;if(o.pickMode===true)pickMode=true;if(o.shakeRoll===false)shakeRoll=false;if(o.vib===false)vib=false;if(o.speed)speed=+o.speed||.75}}catch(e){}
 applySpeed();
-function applyTheme(){if(theme==='trail'&&!trailOpen)theme='club';const tr=theme==='trail';document.body.classList.toggle('trail',tr);$('logo').textContent=tr?'Blisters':'Parlor Dice';$('mark').textContent=tr?'Blisters':'Parlor Dice';document.title=tr?'Blisters':'Parlor Dice';document.querySelectorAll('.bustWord').forEach(b=>b.textContent=tr?'Blisters:':'Busted:');document.querySelectorAll('.themeHead,#settings .themeSeg').forEach(el=>el.style.display=trailOpen?'':'none');document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='trail'?'#1d2b33':'#24150c');document.querySelectorAll('.themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===theme))}
+function applyTheme(){if(theme==='trail'&&!trailOpen)theme='club';const tr=theme==='trail';document.body.classList.toggle('trail',tr);$('logo').textContent=tr?'Blisters':'Parlor Dice';$('mark').textContent=tr?'Blisters':'Parlor Dice';document.title=tr?'Blisters':'Parlor Dice';document.querySelectorAll('.bustWord').forEach(b=>b.textContent=tr?'Blisters:':'Busted:');document.querySelectorAll('.bailTxt').forEach(b=>b.textContent=tr?'means you bail and are out of the game':"deep-sixes you: game over, you're out");document.querySelectorAll('.themeHead,#settings .themeSeg').forEach(el=>el.style.display=trailOpen?'':'none');document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='trail'?'#1d2b33':'#24150c');document.querySelectorAll('.themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===theme))}
 try{const m=migrate(JSON.parse(localStorage.getItem(RKEY)||'null'));if(m){REC=m;saveRec()}}catch(e){}
 if(keepS){keepS.stage=null;keepS.anim=false}
 const appWins=n=>REC.games.filter(g=>g.w===n).length;
@@ -1536,8 +1545,8 @@ function roll(){
     P().out=true;setTimeout(()=>{sfxPlay('warning',.85);buzz([60,30,160])},420*M());
     const live=S.players.filter(p=>!p.out);
     S.stage=null;
-    const fl={kind:'Bailed',tone:'red',rail:S.prevKept,pit:r,id:uid()},who=P().name;
-    if(live.length<=1)return holdThen(fl,pending(),()=>finish(live.length?S.players.indexOf(live[0]):-1,`Six sixes. ${who} bailed.`));
+    const fl={kind:'Bailed',tone:'gold',rail:S.prevKept,pit:r,id:uid(),seq:theme==='trail'?null:['Deep Six','Game Over']},who=P().name;
+    if(live.length<=1)return holdThen(fl,pending(),()=>finish(live.length?S.players.indexOf(live[0]):-1,theme==='trail'?`Six sixes. ${who} bailed.`:`Six sixes. ${who} is deep-sixed.`));
     return holdThen(fl,pending(),()=>next('',true,fl));
   }
   if(S.kept.length===6){
@@ -1571,11 +1580,15 @@ function bank(){
 /* remember anyone who has trailed the leader by 200 or more; Creeping fires when they get back within 75 */
 function markDown(){S.players.forEach((q,i)=>{if(q.out)return;const lead=Math.max(0,...S.players.filter((o,j)=>j!==i&&!o.out).map(o=>o.score));if(lead-q.score>=200)q.down=true})}
 /* play the Blisters moment on the roller's own turn, then pass the dice */
+function callText(co){if(co.label)return co.label;if(co.seq)return co.seq[0];if(theme!=='trail'&&co.kind==='Blisters')return 'Busted';return co.kind}
 function holdThen(fl,lost,after){
   S.flash=fl;S.bad=true;S.lost=lost;S.anim=true;busy=true;S.stage=null;
   render();setBtns();
-  setTimeout(()=>{const c=$('stamp').querySelector('.call');if(c)c.classList.add('leave')},1850*M());
-  setTimeout(()=>{fl.still=true;fl.gone=true;S.lost=0;busy=false;$('stamp').innerHTML='';after()},2300*M());
+  const extra=fl.seq?1500:0;
+  if(fl.seq)setTimeout(()=>{const ct=$('stamp').querySelector('.call .ct');if(!ct)return;ct.classList.add('swapOut');
+    setTimeout(()=>{ct.textContent=fl.seq[1];fl.label=fl.seq[1];ct.classList.remove('swapOut');ct.classList.add('swapIn');sfxPlay('warning',.55)},280*M())},1300*M());
+  setTimeout(()=>{const c=$('stamp').querySelector('.call');if(c)c.classList.add('leave')},(1850+extra)*M());
+  setTimeout(()=>{fl.still=true;fl.gone=true;S.lost=0;busy=false;$('stamp').innerHTML='';after()},(2300+extra)*M());
 }
 function next(pre,bad,flash){
   const con=document.querySelector('.console');if(con){con.classList.remove('turnfade');void con.offsetWidth;con.classList.add('turnfade')}
@@ -1643,6 +1656,10 @@ function celebrate(){
     if(alive)requestAnimationFrame(step);else c.remove()})(last);
 }
 /* lead change: the felt turns into a tournament leaderboard and the new leader slides into the top spot */
+function fitNames(root){root.querySelectorAll('.ln em,.ls em,.lk em').forEach(em=>{em.style.fontSize='';em.style.letterSpacing='';
+    const cs=getComputedStyle(em);let fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,g=80;
+    const over=()=>em.scrollWidth>em.clientWidth+.5||(theme==='trail'&&em.scrollWidth>em.parentElement.clientWidth);
+    while(over()&&g--){if(ls>0.3){ls=Math.max(0,ls-0.5);em.style.letterSpacing=ls+'px'}else{fs-=0.5;em.style.fontSize=fs+'px';if(fs<9)break}}})}
 function leaderboard(b,done){
   const felt=$('felt'),T=ms=>ms*M();
   clearBoard(true);
@@ -1658,12 +1675,12 @@ function leaderboard(b,done){
   el.innerHTML=`<div class="lb-frame">${reg?'<div class="lb-head"><span>Trail register</span></div><div class="lb-cols"><span>#</span><span>Hiker</span><span>Miles</span><span>Behind</span></div>'
       :'<div class="lb-head"><span>Leaderboard</span></div><div class="lb-cols"><span>Pos</span><span>Player</span><span>Score</span><span>Back</span></div>'}
     <div class="lb-rows">${before.map((r,k)=>`<div class="lb-row" data-i="${r.i}" style="--y:${k}">${plate('lp',pos(before,r))}${plate('ln',esc(r.name))}${plate('ls',r.score.toLocaleString())}${plate('lk',back(before,r))}</div>`).join('')}</div></div>`;
-  felt.appendChild(el);
+  felt.appendChild(el);fitNames(el);
   requestAnimationFrame(()=>{felt.classList.add('board-on');el.classList.add('in')});
   const row=el.querySelector(`.lb-row[data-i="${b.banker}"]`);
   const flipTo=(cell,txt)=>{const em=cell.querySelector('em');
     if(reg){if(em.textContent===txt)return;em.classList.add('erase');setTimeout(()=>{em.classList.remove('erase');em.innerHTML=`<span class="wr">${esc(txt)}</span>`},T(230));return}
-    em.classList.remove('flip');void em.offsetWidth;em.classList.add('flip');setTimeout(()=>{em.textContent=txt},T(180))};
+    em.classList.remove('flip');void em.offsetWidth;em.classList.add('flip');setTimeout(()=>{em.textContent=txt;fitNames(cell.closest('.lboard')||document)},T(180))};
   const clackSfx=n=>{if(!sfx||!ac())return;if(reg){scribble(.45);return}for(let k=0;k<n;k++)play(pickOf('wood',3),{gain:.55,rate:.75+Math.random()*.15,when:k*.075})};
   setTimeout(()=>{const em=row.querySelector('.ls em');
     if(reg){em.innerHTML=`<s>${esc(em.textContent)}</s><span class="wr" style="animation-delay:${T(300)}ms">${b.now.toLocaleString()}</span>`;if(sfx&&ac()){scribble(.25);setTimeout(()=>scribble(.5),T(300))}}
@@ -1896,7 +1913,7 @@ function render(){
   if(st.dataset.k!==key){st.dataset.k=key;
     const red=co&&co.tone==='red';
     if(red&&!co.pd){const n=co.kind.length,ord=[...Array(n).keys()].sort(()=>Math.random()-.5);co.pd=[];ord.forEach((li,k)=>co.pd[li]=Math.round(k*(180/n)+Math.random()*22))}
-    st.innerHTML=co&&!co.gone&&!(co.tone==='red'&&co.still)?`<div class="call ${co.tone||'red'}" role="img" aria-label="${co.kind==='Blisters'&&theme!=='trail'?'Busted':co.kind}"><span class="ct">${co.kind==='Blisters'&&theme!=='trail'?'Busted':co.kind}</span></div>`:'';
+    st.innerHTML=co&&!co.gone&&!(co.tone==='red'&&co.still)?`<div class="call ${co.tone||'red'}" role="img" aria-label="${callText(co)}"><span class="ct">${callText(co)}</span></div>`:'';
     if(fl&&fl.tone==='red'&&!fl.still)blisterFx(fl);
     if(co&&co.tone!=='red'&&co.tone!=='win'&&!co.gone){const id=co.id;setTimeout(()=>{const c=st.querySelector('.call');if(c&&st.dataset.k===id)c.classList.add('leave')},1900*M());setTimeout(()=>{co.gone=true;if(st.dataset.k===id)st.innerHTML=''},2350*M())}}
   const fr=freeIds().length;
@@ -2026,7 +2043,7 @@ function drawOver(){
   const ranked=[...S.players].sort((a,b)=>(a.out-b.out)||b.score-a.score);
   let rec='';
   if(S.bk)rec=`<div class="tally" style="margin:16px 0 4px">${tSide('Brett',appWins('Brett')+REC.real.Brett)}<span class="vs">all<br>games</span>${tSide('Kate',appWins('Kate')+REC.real.Kate,true)}</div><p class="next" style="margin:8px 0 0"><span><b>${REC.next}</b> starts the next game.</span></p>`;
-  $('overCard').innerHTML=`<div class="grab"></div><h2>${w?esc(w.name)+' wins':'No winner'}</h2><p>${esc(S.why||'')}</p>${ranked.map(q=>`<div class="res" style="--c:${q.c}"><span><i class="dot"></i><div class="rn">${esc(q.name)}${q.out?' (bailed)':''}<small>${q.rolls||0} roll${(q.rolls||0)===1?'':'s'}</small></div></span><span>${q.score.toLocaleString()}</span></div>`).join('')}${S.newRecs&&S.newRecs.length?`<div class="recs"><b>${S.newRecs.some(t=>t.startsWith('New'))?'New record!':'Into the record book'}</b>${S.newRecs.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}${rec}<div class="actions" style="margin-top:18px"><button class="btn primary" id="again">Play again</button><button class="btn secondary" id="toHome">Home</button></div>`;
+  $('overCard').innerHTML=`<div class="grab"></div><h2>${w?esc(w.name)+' wins':'No winner'}</h2><p>${esc(S.why||'')}</p>${ranked.map(q=>`<div class="res" style="--c:${q.c}"><span><i class="dot"></i><div class="rn">${esc(q.name)}${q.out?(theme==='trail'?' (bailed)':' (deep-sixed)'):''}<small>${q.rolls||0} roll${(q.rolls||0)===1?'':'s'}</small></div></span><span>${q.score.toLocaleString()}</span></div>`).join('')}${S.newRecs&&S.newRecs.length?`<div class="recs"><b>${S.newRecs.some(t=>t.startsWith('New'))?'New record!':'Into the record book'}</b>${S.newRecs.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}${rec}<div class="actions" style="margin-top:18px"><button class="btn primary" id="again">Play again</button><button class="btn secondary" id="toHome">Home</button></div>`;
   $('over').hidden=false;
   $('again').onclick=()=>startGame(S.players.map(q=>({name:q.name,cpu:q.cpu})));
   $('toHome').onclick=()=>{S=null;show()};
